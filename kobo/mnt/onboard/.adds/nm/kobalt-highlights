@@ -1,0 +1,4 @@
+# Only used if NickelMenu is installed. Highlights are also sent whenever Wi-Fi turns on.
+menu_item :main :Send highlights :nickel_wifi :autoconnect
+  chain_always :cmd_output :9000:/mnt/onboard/.adds/kobalt-highlights/kobalt-highlights menu
+menu_item :main :Highlights - last result :cmd_output :3000:/mnt/onboard/.adds/kobalt-highlights/kobalt-highlights last

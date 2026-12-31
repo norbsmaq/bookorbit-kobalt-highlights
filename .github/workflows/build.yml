@@ -1,0 +1,49 @@
+name: Build
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-go@v5
+        with:
+          go-version-file: go.mod
+      - run: test -z "$(gofmt -l .)" && go vet . && go test .
+      - run: ./build.sh "$(cat VERSION)"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: dist
+          path: dist/
+
+  # Publishes a release when VERSION names one that does not exist yet.
+  release:
+    if: github.event_name == 'push'
+    needs: test
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with:
+          name: dist
+          path: dist
+      - env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          tag="v$(cat VERSION)"
+          if gh release view "$tag" >/dev/null 2>&1; then
+            echo "$tag is already released"
+            exit 0
+          fi
+          (cd dist && sha256sum KoboRoot.tgz > SHA256SUMS.txt)
+          gh release create "$tag" dist/KoboRoot.tgz dist/kobalt-highlights.ini dist/SHA256SUMS.txt \
+            --target "$GITHUB_SHA" --title "$tag" --notes "See the README for how to install. For Kobo software 4.x only, not OS 6."

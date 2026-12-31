@@ -1,0 +1,2 @@
+KERNEL=="eth*", ACTION=="add", RUN+="/usr/local/kobalt-highlights/wifi.sh"
+KERNEL=="wlan*", ACTION=="add", RUN+="/usr/local/kobalt-highlights/wifi.sh"
