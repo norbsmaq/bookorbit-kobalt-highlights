@@ -17,7 +17,7 @@ It works in one direction and only adds highlights. Later edits and deletions in
 
 ## Requirements
 
-- A Kobo on software 4.x with Kobalt installed
+- A Kobo on software 4.x with Kobalt installed (newer than 1.0 beta 10, which kept its data in another folder)
 - BookOrbit 3.14.0 or later, reachable over `https` (older versions are untested)
 - Optional: [NickelMenu](https://pgaskin.net/NickelMenu), for a button that sends right away
 
