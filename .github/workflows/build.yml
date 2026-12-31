@@ -15,8 +15,16 @@ jobs:
       - uses: actions/checkout@v4
       - uses: actions/setup-go@v5
         with:
-          go-version-file: go.mod
+          go-version: stable
       - run: test -z "$(gofmt -l .)" && go vet . && go test .
+
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-go@v5
+        with:
+          go-version: stable
       - run: ./build.sh "$(cat VERSION)"
       - uses: actions/upload-artifact@v4
         with:
@@ -26,7 +34,7 @@ jobs:
   # Publishes a release when VERSION names one that does not exist yet.
   release:
     if: github.event_name == 'push'
-    needs: test
+    needs: [test, build]
     runs-on: ubuntu-latest
     permissions:
       contents: write
